@@ -14,6 +14,20 @@ struct ContentView: View {
     @State private var semesterCount: Int = 0
     @State private var goToSettings = false
 
+    private var shareSummary: String {
+        let cgpa = calculateCGPA(semesters: semesters)
+        let totalCredits = calculateTotalCredits2(semesters: semesters)
+        let scoredCredits = calculateScoredCredits2(semesters: semesters)
+
+        return """
+        My Academic Progress
+
+        Cumulative CGPA: \(String(format: "%.2f", cgpa))
+        Total Credits: \(String(format: "%.1f", totalCredits))
+        Credits Scored: \(String(format: "%.1f", scoredCredits))
+        """
+    }
+
     var body: some View {
         NavigationStack {
             VStack {
@@ -35,6 +49,18 @@ struct ContentView: View {
                         }
                         .font(.subheadline)
                         .opacity(0.8)
+
+                        ShareLink(item: shareSummary) {
+                            Label("Share Progress", systemImage: "square.and.arrow.up")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 9)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .fill(Color.white.opacity(0.2))
+                                )
+                        }
                     }
                     .foregroundStyle(.white)
 
